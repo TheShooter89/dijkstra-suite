@@ -60,6 +60,7 @@ pub enum DijkstraError {
     ComputePathError(String),
     GraphNodeNotFound(String),
     StrategyError(String),
+    DataLoadError(String),
 }
 
 impl Display for DijkstraError {
@@ -79,6 +80,9 @@ impl Display for DijkstraError {
             }
             DijkstraError::StrategyError(e) => {
                 write!(f, "StrategyError: {}", e)
+            }
+            DijkstraError::DataLoadError(e) => {
+                write!(f, "DataLoadError: {}", e)
             }
         }
     }

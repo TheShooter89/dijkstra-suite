@@ -170,13 +170,44 @@ impl Strategy {
 
 impl StrategyRunner for Strategy {}
 
+pub trait LoadDataStrategy {
+    type Opts: Debug + Default;
+    type Source: Debug + Default;
+    type Output: Debug + Default;
+
+    fn run(source: Self::Source, options: Self::Opts) -> Result<Self::Output, DijkstraError> {
+        Err(DijkstraError::DataLoadError(format!(
+            "Load strategy not implemented\nsource: {:#?}\noptions: {:#?}",
+            source, options,
+        )))
+    }
+}
+
+#[derive(Debug, Default)]
+pub struct LoadStrategy {}
+
+impl LoadStrategy {
+    pub fn execute<SelectedStrategy: LoadDataStrategy>(
+        source: SelectedStrategy::Source,
+    ) -> Result<SelectedStrategy::Output, DijkstraError> {
+        SelectedStrategy::run(source, SelectedStrategy::Opts::default())
+    }
+
+    pub fn execute_with_opts<SelectedStrategy: LoadDataStrategy>(
+        source: SelectedStrategy::Source,
+        options: SelectedStrategy::Opts,
+    ) -> Result<SelectedStrategy::Output, DijkstraError> {
+        SelectedStrategy::run(source, options)
+    }
+}
+
 #[cfg(test)]
 mod test {
     use crate::{
         error::DijkstraError,
         graph::Graph,
         path::Path,
-        strategy::{ImplementationStrategy, StrategyRunner},
+        strategy::{ImplementationStrategy, LoadDataStrategy, LoadStrategy, StrategyRunner},
     };
 
     #[test]
@@ -211,5 +242,36 @@ mod test {
         }
 
         assert_eq!(path.unwrap(), Path::default())
+    }
+
+    #[test]
+    fn test_load_strategy() {
+        #[derive(Debug, Default)]
+        struct BLADataStrategy {}
+
+        impl LoadDataStrategy for BLADataStrategy {
+            type Opts = ();
+            type Source = String;
+            type Output = String;
+
+            fn run(source: String, options: ()) -> Result<String, DijkstraError> {
+                Err(DijkstraError::DataLoadError(format!(
+                    "BLA load strategy not implemented\nsource: {}",
+                    source,
+                )))
+            }
+        }
+
+        let result = LoadStrategy::execute::<BLADataStrategy>("fucking BLA".into());
+        println!("result: {:#?}", result);
+
+        let source = "fucking BLA".to_string();
+        let expected_result = Err(DijkstraError::DataLoadError(format!(
+            "BLA load strategy not implemented\nsource: {}",
+            source,
+        )));
+
+        // assert_eq!(4, 2);
+        assert_eq!(result, expected_result)
     }
 }
