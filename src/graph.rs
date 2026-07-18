@@ -36,6 +36,9 @@ use crate::{
     v1::strategy::DijkstraAlgorithm,
 };
 
+pub mod load;
+pub mod utils;
+
 #[derive(Debug)]
 pub struct Graph<I: NodeId, W: NodeWeight>(pub HashMap<I, Node<I, W>>);
 

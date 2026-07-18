@@ -69,7 +69,13 @@ impl ImplementationStrategy for DijkstraAlgorithm {
             from, node_distances
         );
 
-        let start_node_neighbours = graph.get(&from).unwrap().neighbours.clone();
+        let start_node_neighbours = graph
+            .get(&from)
+            .ok_or(DijkstraError::GraphNodeNotFound(
+                "starting node not found".into(),
+            ))?
+            .neighbours
+            .clone();
 
         for connection in start_node_neighbours {
             queue.push(QueuedItem::from(connection));
