@@ -1,11 +1,6 @@
-use std::{fmt::Display, str::FromStr};
+use std::fmt::Display;
 
-use super::Graph;
-use crate::{
-    error::DijkstraError,
-    graph::load::PositionKind,
-    node::{Node, NodeConnection},
-};
+use crate::{error::DijkstraError, graph::Graph, node::NodeConnection};
 
 #[derive(Debug, Clone, Copy)]
 pub enum Neighbour {
@@ -100,7 +95,7 @@ pub fn update_neighbour_on_direction(
         Neighbour::TopLeft => {
             ng_x = node_x - 1;
             ng_y = node_y - 1;
-            connection_weight = 2.00;
+            connection_weight = 2.1;
         }
         Neighbour::Top => {
             ng_x = node_x;
@@ -109,7 +104,7 @@ pub fn update_neighbour_on_direction(
         Neighbour::TopRight => {
             ng_x = node_x + 1;
             ng_y = node_y - 1;
-            connection_weight = 2.00;
+            connection_weight = 2.1;
         }
         Neighbour::Right => {
             ng_x = node_x + 1;
@@ -118,7 +113,7 @@ pub fn update_neighbour_on_direction(
         Neighbour::BottomRight => {
             ng_x = node_x + 1;
             ng_y = node_y + 1;
-            connection_weight = 2.00;
+            connection_weight = 2.1;
         }
         Neighbour::Bottom => {
             ng_x = node_x;
@@ -127,7 +122,7 @@ pub fn update_neighbour_on_direction(
         Neighbour::BottomLeft => {
             ng_x = node_x - 1;
             ng_y = node_y + 1;
-            connection_weight = 2.00;
+            connection_weight = 2.1;
         }
     }
 
@@ -179,85 +174,13 @@ pub fn update_neighbour_on_direction(
     Ok(())
 }
 
-pub fn parse_row(
-    row: Vec<&str>,
-    line: i32,
-    graph: &mut Graph<(i32, i32), f32>,
-) -> Result<Vec<((i32, i32), PositionKind)>, DijkstraError> {
-    let mut parsed_row = vec![];
-
-    for (current_id, current_row) in row.iter().enumerate() {
-        let parsed_position = PositionKind::<f32>::from_str(current_row).unwrap_or_default();
-        let current_row_id: i32 = current_id
-            .try_into()
-            .or(Err(DijkstraError::DataLoadError("bla row_id".into())))?;
-        println!("current_row_id: {}", current_row_id);
-        println!("current parsed_row: {:#?}", parsed_row);
-
-        match parsed_position {
-            PositionKind::NotWalkable => {
-                parsed_row.push(((current_row_id, line), PositionKind::NotWalkable))
-            }
-            PositionKind::Walkable(weight) => {
-                //
-                println!("node in graph: {:#?}", graph.get(&(current_row_id, line)));
-                graph.insert(
-                    (current_row_id, line),
-                    Node {
-                        id: (current_row_id, line),
-                        weight,
-                        neighbours: vec![],
-                    },
-                );
-
-                println!("node in graph: {:#?}", graph.get(&(current_row_id, line)));
-
-                graph
-                    .get(&(current_row_id, line))
-                    .ok_or(DijkstraError::DataLoadError("error insert in graph".into()))?;
-
-                // parsed_row.push(PositionKind::Walkable(weight))
-                parsed_row.push(((current_row_id, line), PositionKind::Walkable(weight)))
-            }
-        }
-    }
-
-    println!("parsed row: {:#?}", parsed_row);
-    println!("graph current state: {:#?}", graph);
-
-    Ok(parsed_row)
-}
 #[cfg(test)]
 mod test {
     use crate::{
-        graph::{
-            Graph,
-            load::PositionKind,
-            utils::{Neighbour, UpdateDirection, parse_row, update_neighbour_on_direction},
-        },
+        csv::load::update::{Neighbour, UpdateDirection, update_neighbour_on_direction},
+        graph::Graph,
         node::{Node, NodeConnection},
     };
-
-    #[test]
-    fn test_parse_row() {
-        let mut graph: Graph<(i32, i32), f32> = Graph::default();
-        let row_list = vec!["x", "1", "x", "1"];
-
-        let parsed_row = parse_row(row_list, 0, &mut graph);
-        println!("parsed_row: {:#?}", parsed_row);
-
-        let expected_output = vec![
-            ((0, 0), PositionKind::NotWalkable),
-            ((1, 0), PositionKind::Walkable(1.0)),
-            ((2, 0), PositionKind::NotWalkable),
-            ((3, 0), PositionKind::Walkable(1.0)),
-        ];
-        println!("expected_output: {:#?}", expected_output);
-
-        // assert_eq!(4, 2);
-
-        assert_eq!(parsed_row, Ok(expected_output))
-    }
 
     #[test]
     fn test_update_neighbour_outwards() {

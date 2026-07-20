@@ -159,6 +159,7 @@
 )]
 
 pub mod compute;
+pub mod csv;
 pub mod dijkstra;
 pub mod error;
 pub mod graph;
