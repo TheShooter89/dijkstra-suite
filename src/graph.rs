@@ -30,9 +30,10 @@ use std::{
 
 use crate::{
     error::DijkstraError,
+    graph::load::{GraphLoader, GraphLoaderShorthands},
     node::{Node, NodeId, NodeWeight},
     path::Path,
-    strategy::ImplementationStrategy,
+    strategy::{ImplementationStrategy, LoadDataStrategy},
     v1::strategy::DijkstraAlgorithm,
 };
 
@@ -121,10 +122,22 @@ impl<I: NodeId, W: NodeWeight> Graph<I, W> {
     }
 }
 
+impl<I: NodeId, W: NodeWeight> Graph<I, W> {
+    pub fn load_from_csv_file<SelectedStrategy: LoadDataStrategy>(
+        source: SelectedStrategy::Source,
+        options: SelectedStrategy::Opts,
+    ) -> Result<SelectedStrategy::Output, DijkstraError> {
+        SelectedStrategy::run(source, options)
+    }
+}
+
+// impl<I: NodeId, W: NodeWeight> GraphLoader for Graph<I, W> {}
+// impl<I: NodeId, W: NodeWeight> GraphLoaderShorthands for Graph<I, W> {}
+
 #[cfg(test)]
 mod test {
     use crate::{
-        graph::Graph,
+        graph::{Graph, load::GraphLoaderShorthands},
         node::{Node, NodeConnection},
         path::Path,
         strategy::Strategy,

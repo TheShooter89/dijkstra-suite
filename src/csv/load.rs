@@ -8,10 +8,13 @@ pub mod parse;
 pub mod update;
 
 use crate::{
-    graph::Graph,
+    csv::load::{
+        parse::{PositionKind, parse_row},
+        update::{Neighbour, update_neighbour, update_neighbour_inwards},
+    },
     error::DijkstraError,
+    graph::Graph,
     strategy::LoadDataStrategy,
-    csv::load::{parse::{PositionKind, parse_row}, update::{Neighbour, update_neighbour, update_neighbour_inwards}},
 };
 
 #[derive(Debug, Default)]
@@ -20,15 +23,21 @@ pub struct LoadCSV {}
 impl LoadDataStrategy for LoadCSV {
     type Opts = LoadCSVOptions;
     type Source = String;
-    type Output = Graph<(i32, i32), f32>;
+    type Output = (Graph<(i32, i32), f32>, (i32, i32));
 
     // comment out below function to make the test fail
     // and print the error message
     fn run(source: Self::Source, options: Self::Opts) -> Result<Self::Output, DijkstraError> {
-        let file = File::open(&source).unwrap();
+        let file = File::open(&source).map_err(|e| {
+            DijkstraError::DataLoadError(format!("error opening file {}: {}", source, e,))
+        })?;
         let reader = BufReader::new(file);
 
-        let mut graph = Self::Output::default();
+        let mut graph: Graph<(i32, i32), f32> = Graph::default();
+        // let mut graph = Self::Output::default();
+
+        let mut columns = 0;
+        let mut rows = 0;
 
         for (current_line, line) in reader.lines().enumerate() {
             let line = line.map_err(|e| {
@@ -41,6 +50,16 @@ impl LoadDataStrategy for LoadCSV {
 
             let line_length: i32 = line.len().try_into().unwrap_or_default();
             println!("line_length: {}", line_length);
+
+            // set the columns number to the longest line parsed
+            // if line_length > columns {
+            //     columns = line_length;
+            // }
+            // println!("[LOAD STRATEGY] columns: {}", columns);
+
+            // increment rows to get the total row count at the end of parsing
+            rows += 1;
+            println!("[LOAD STRATEGY] rows: {}", rows);
 
             let current_line: i32 = current_line.try_into().unwrap_or_default();
 
@@ -55,6 +74,15 @@ impl LoadDataStrategy for LoadCSV {
             println!("row: {:#?}", nodes_row);
 
             let parsed_row = parse_row(nodes_row.clone(), current_line, &mut graph)?;
+
+            let line_length: i32 = parsed_row.len().try_into().unwrap_or_default();
+            println!("line_length: {}", line_length);
+
+            // set the columns number to the longest line parsed
+            if line_length > columns {
+                columns = line_length;
+            }
+            println!("[LOAD STRATEGY] columns: {}", columns);
 
             println!("BEFORE parsed row: {:#?}", parsed_row);
 
@@ -108,14 +136,14 @@ impl LoadDataStrategy for LoadCSV {
         }
 
         println!("########## FINAL GRAPH ##########");
-        println!("{:#?}", graph);
+        // println!("{:#?}", graph);
         println!("########## END FINAL GRAPH ##########");
 
         // println!("FINAL GRAPH: {:#?}", graph);
         println!("NODE (0, 0): {:#?}", graph.get(&(0, 0)));
         println!("NODE (2, 1): {:#?}", graph.get(&(2, 1)));
 
-        Ok(graph)
+        Ok((graph, (columns, rows)))
     }
 }
 
@@ -133,8 +161,8 @@ impl Default for LoadCSVOptions {
 #[cfg(test)]
 mod test {
     use crate::{
-        dijkstra_path,
         csv::load::{LoadCSV, LoadCSVOptions},
+        dijkstra_path,
         strategy::LoadStrategy,
     };
 
@@ -142,13 +170,15 @@ mod test {
     fn test_load_csv_strategy() {
         let file_path: String = "assets/example.csv".into();
 
-        let graph = LoadStrategy::execute::<LoadCSV>(file_path.clone()).unwrap();
+        let (graph, (columns, rows)) = LoadStrategy::execute::<LoadCSV>(file_path.clone()).unwrap();
 
         // let opts = LoadCSVOptions { has_header: true };
         // LoadStrategy::execute_with_opts::<LoadCSV>(file_path, opts);
-        let path = dijkstra_path(&graph, (1, 0), (3, 3));
+        let path = dijkstra_path(&graph, (0, 2), (15, 7));
         println!("FASTEST PATH: {:#?}", path);
+        println!("columns: {:#?}", columns);
+        println!("rows: {:#?}", rows);
 
-        assert_eq!(4, 2);
+        assert_eq!(4, 2)
     }
 }
