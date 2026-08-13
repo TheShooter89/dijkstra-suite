@@ -28,9 +28,14 @@ use std::{
     ops::{Deref, DerefMut},
 };
 
+#[cfg(feature = "csv")]
+use crate::csv::{
+    self,
+    load::{LoadCSV, LoadCSVOptions},
+};
+
 use crate::{
     error::DijkstraError,
-    graph::load::{GraphLoader, GraphLoaderShorthands},
     node::{Node, NodeId, NodeWeight},
     path::Path,
     strategy::{ImplementationStrategy, LoadDataStrategy},
@@ -136,8 +141,11 @@ impl<I: NodeId, W: NodeWeight> Graph<I, W> {
 
 #[cfg(test)]
 mod test {
+    #[cfg(feature = "csv")]
+    use crate::csv::load::{LoadCSV, LoadCSVOptions, load::GraphLoaderShorthands};
+
     use crate::{
-        graph::{Graph, load::GraphLoaderShorthands},
+        graph::Graph,
         node::{Node, NodeConnection},
         path::Path,
         strategy::Strategy,
