@@ -1,0 +1,22 @@
+[package]
+name = "dijkstra-suite-profile"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Not part of dijkstra-suite's own dependency graph: this crate path-depends
+# on the library, not the other way around. Nothing here ever reaches anyone
+# who runs `cargo add dijkstra-suite`.
+[dependencies]
+dijkstra-suite = { path = "../.." }
+dhat = { version = "0.3", optional = true }
+
+[features]
+dhat-heap = ["dhat"]
+
+[[bin]]
+name = "profile_run"
+path = "src/bin/profile_run.rs"
+
+[profile.release]
+debug = true # keep symbols so flamegraph/perf can resolve frames
