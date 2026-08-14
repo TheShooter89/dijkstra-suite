@@ -55,6 +55,30 @@ pub struct Node<I: NodeId, W: NodeWeight> {
     pub neighbours: Vec<NodeConnection<I, W>>,
 }
 
+impl<I: NodeId, W: NodeWeight> Node<I, W> {
+    pub fn new<Id>(id: Id, weight: W) -> Self
+    where
+        Id: Into<Arc<I>>,
+    {
+        Self {
+            id: id.into(),
+            weight,
+            neighbours: vec![],
+        }
+    }
+
+    pub fn with_neighbours<Id>(id: Id, weight: W, neighbours: Vec<NodeConnection<I, W>>) -> Self
+    where
+        Id: Into<Arc<I>>,
+    {
+        Self {
+            id: id.into(),
+            weight,
+            neighbours,
+        }
+    }
+}
+
 impl<I: NodeId, W: NodeWeight> Default for Node<I, W> {
     fn default() -> Self {
         Node {
@@ -237,11 +261,13 @@ mod test {
             ..Default::default()
         };
 
-        let node_b = Node {
-            id: (0, 0).into(),
-            weight: 1,
-            neighbours: vec![],
-        };
+        // let node_b = Node {
+        //     id: (0, 0).into(),
+        //     weight: 1,
+        //     neighbours: vec![],
+        // };
+
+        let node_b = Node::new((0, 0), 1);
 
         let node_c: Node<(i32, i32), i32> = Node::default();
 
@@ -256,11 +282,7 @@ mod test {
             ..Default::default()
         };
 
-        let node_b = Node {
-            id: (0, 0).into(),
-            weight: 1.0,
-            neighbours: vec![],
-        };
+        let node_b = Node::new((0, 0), 1.0);
 
         let node_c: Node<(i32, i32), f32> = Node::default();
 
