@@ -142,7 +142,7 @@ impl<I: NodeId, W: NodeWeight> Graph<I, W> {
 #[cfg(test)]
 mod test {
     #[cfg(feature = "csv")]
-    use crate::csv::load::{LoadCSV, LoadCSVOptions, load::GraphLoaderShorthands};
+    use crate::csv::load::{LoadCSV, LoadCSVOptions};
 
     use crate::{
         graph::Graph,
@@ -163,14 +163,14 @@ mod test {
 
         let first_node = graph.get(&0).unwrap();
 
-        assert_eq!(first_node.id, 0)
+        assert_eq!(first_node.id, 0.into())
     }
 
     #[test]
     fn test_graph_compute_shortest_path() {
         let mut graph: Graph<&str, f32> = Graph::default();
         let node_a = Node {
-            id: "A",
+            id: "A".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -187,7 +187,7 @@ mod test {
         };
 
         let node_b = Node {
-            id: "B",
+            id: "B".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -209,7 +209,7 @@ mod test {
         };
 
         let node_c = Node {
-            id: "C",
+            id: "C".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -231,7 +231,7 @@ mod test {
         };
 
         let node_d = Node {
-            id: "D",
+            id: "D".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -248,7 +248,7 @@ mod test {
         };
 
         let node_e = Node {
-            id: "E",
+            id: "E".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -274,11 +274,11 @@ mod test {
             ],
         };
 
-        graph.insert(node_a.id, node_a);
-        graph.insert(node_b.id, node_b);
-        graph.insert(node_c.id, node_c);
-        graph.insert(node_d.id, node_d);
-        graph.insert(node_e.id, node_e);
+        graph.insert(&node_a.id, node_a);
+        graph.insert(&node_b.id, node_b);
+        graph.insert(&node_c.id, node_c);
+        graph.insert(&node_d.id, node_d);
+        graph.insert(&node_e.id, node_e);
 
         let result = graph.shortest_path("B", "D");
 

@@ -164,7 +164,7 @@ mod test {
     fn test_dijkstra_v1_strategy() {
         let mut graph: Graph<&str, i32> = Graph::default();
         let node_a = Node {
-            id: "A",
+            id: "A".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -186,7 +186,7 @@ mod test {
         };
 
         let node_b = Node {
-            id: "B",
+            id: "B".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -213,7 +213,7 @@ mod test {
         };
 
         let node_c = Node {
-            id: "C",
+            id: "C".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -245,7 +245,7 @@ mod test {
         };
 
         let node_d = Node {
-            id: "D",
+            id: "D".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -277,7 +277,7 @@ mod test {
         };
 
         let node_e = Node {
-            id: "E",
+            id: "E".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -304,7 +304,7 @@ mod test {
         };
 
         let node_f = Node {
-            id: "F",
+            id: "F".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -325,12 +325,12 @@ mod test {
             ],
         };
 
-        graph.insert(node_a.id, node_a);
-        graph.insert(node_b.id, node_b);
-        graph.insert(node_c.id, node_c);
-        graph.insert(node_d.id, node_d);
-        graph.insert(node_e.id, node_e);
-        graph.insert(node_f.id, node_f);
+        graph.insert(&node_a.id, node_a);
+        graph.insert(&node_b.id, node_b);
+        graph.insert(&node_c.id, node_c);
+        graph.insert(&node_d.id, node_d);
+        graph.insert(&node_e.id, node_e);
+        graph.insert(&node_f.id, node_f);
 
         let result = Strategy::execute::<DijkstraAlgorithm, &str, i32>(&graph, "A", "F");
 
@@ -347,7 +347,7 @@ mod test {
     fn test_dijkstra_v1_strategy_float() {
         let mut graph: Graph<&str, f32> = Graph::default();
         let node_a = Node {
-            id: "A",
+            id: "A".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -364,7 +364,7 @@ mod test {
         };
 
         let node_b = Node {
-            id: "B",
+            id: "B".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -386,7 +386,7 @@ mod test {
         };
 
         let node_c = Node {
-            id: "C",
+            id: "C".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -408,7 +408,7 @@ mod test {
         };
 
         let node_d = Node {
-            id: "D",
+            id: "D".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -425,7 +425,7 @@ mod test {
         };
 
         let node_e = Node {
-            id: "E",
+            id: "E".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -451,11 +451,11 @@ mod test {
             ],
         };
 
-        graph.insert(node_a.id, node_a);
-        graph.insert(node_b.id, node_b);
-        graph.insert(node_c.id, node_c);
-        graph.insert(node_d.id, node_d);
-        graph.insert(node_e.id, node_e);
+        graph.insert(&node_a.id, node_a);
+        graph.insert(&node_b.id, node_b);
+        graph.insert(&node_c.id, node_c);
+        graph.insert(&node_d.id, node_d);
+        graph.insert(&node_e.id, node_e);
 
         let result = Strategy::execute::<DijkstraAlgorithm, &str, f32>(&graph, "B", "D");
 

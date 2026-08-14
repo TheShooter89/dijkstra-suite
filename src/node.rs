@@ -45,11 +45,12 @@ use std::{
     fmt::Debug,
     hash::Hash,
     ops::{Add, Deref, Div, Mul, Rem, Sub},
+    sync::Arc,
 };
 
 #[derive(Debug, Clone)]
 pub struct Node<I: NodeId, W: NodeWeight> {
-    pub id: I,
+    pub id: Arc<I>,
     pub weight: W,
     pub neighbours: Vec<NodeConnection<I, W>>,
 }
@@ -57,7 +58,7 @@ pub struct Node<I: NodeId, W: NodeWeight> {
 impl<I: NodeId, W: NodeWeight> Default for Node<I, W> {
     fn default() -> Self {
         Node {
-            id: I::default(),
+            id: Arc::new(I::default()),
             weight: W::default(),
             neighbours: vec![],
         }
@@ -237,7 +238,7 @@ mod test {
         };
 
         let node_b = Node {
-            id: (0, 0),
+            id: (0, 0).into(),
             weight: 1,
             neighbours: vec![],
         };
@@ -256,7 +257,7 @@ mod test {
         };
 
         let node_b = Node {
-            id: (0, 0),
+            id: (0, 0).into(),
             weight: 1.0,
             neighbours: vec![],
         };
