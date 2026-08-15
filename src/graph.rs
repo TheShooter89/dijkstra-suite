@@ -20,7 +20,7 @@
 //!
 //! let first_node = graph.get(&0).unwrap();
 //!
-//! assert_eq!(first_node.id, 0)
+//! assert_eq!(first_node.id, 0.into())
 //! ```
 
 use std::{

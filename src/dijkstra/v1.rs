@@ -25,7 +25,7 @@
 //!
 //! let mut graph: Graph<&str, f32> = Graph::default();
 //! let node_a = Node {
-//!     id: "A",
+//!     id: "A".into(),
 //!     weight: 0.0,
 //!     neighbours: vec![
 //!         NodeConnection {
@@ -38,11 +38,11 @@
 //!             to: "E",
 //!             weight: 1.0,
 //!         },
-//!     ],
+//!     ].into(),
 //! };
 //!
 //! let node_b = Node {
-//!     id: "B",
+//!     id: "B".into(),
 //!     weight: 0.0,
 //!     neighbours: vec![
 //!         NodeConnection {
@@ -60,11 +60,11 @@
 //!             to: "E",
 //!             weight: 8.0,
 //!         },
-//!     ],
+//!     ].into(),
 //! };
 //!
 //! let node_c = Node {
-//!     id: "C",
+//!     id: "C".into(),
 //!     weight: 0.0,
 //!     neighbours: vec![
 //!         NodeConnection {
@@ -82,11 +82,11 @@
 //!             to: "E",
 //!             weight: 2.0,
 //!         },
-//!     ],
+//!     ].into(),
 //! };
 //!
 //! let node_d = Node {
-//!     id: "D",
+//!     id: "D".into(),
 //!     weight: 0.0,
 //!     neighbours: vec![
 //!         NodeConnection {
@@ -99,11 +99,11 @@
 //!             to: "E",
 //!             weight: 7.0,
 //!         },
-//!     ],
+//!     ].into(),
 //! };
 //!
 //! let node_e = Node {
-//!     id: "E",
+//!     id: "E".into(),
 //!     weight: 0.0,
 //!     neighbours: vec![
 //!         NodeConnection {
@@ -126,14 +126,14 @@
 //!             to: "D",
 //!             weight: 7.0,
 //!         },
-//!     ],
+//!     ].into(),
 //! };
 //!
-//! graph.insert(node_a.id, node_a);
-//! graph.insert(node_b.id, node_b);
-//! graph.insert(node_c.id, node_c);
-//! graph.insert(node_d.id, node_d);
-//! graph.insert(node_e.id, node_e);
+//! graph.insert(&node_a.id, node_a);
+//! graph.insert(&node_b.id, node_b);
+//! graph.insert(&node_c.id, node_c);
+//! graph.insert(&node_d.id, node_d);
+//! graph.insert(&node_e.id, node_e);
 //!
 //! let result = dijkstra_path(&graph, "B", "D");
 //!

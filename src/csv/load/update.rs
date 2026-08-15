@@ -1,4 +1,4 @@
-use std::fmt::Display;
+use std::{fmt::Display, sync::Arc};
 
 use crate::{error::DijkstraError, graph::Graph, node::NodeConnection};
 
@@ -169,7 +169,10 @@ pub fn update_neighbour_on_direction(
         return Ok(());
     }
 
-    target.neighbours.push(connection);
+    let mut nb_vec: Vec<NodeConnection<(i32, i32), f32>> = target.neighbours.to_vec();
+    nb_vec.push(connection);
+
+    target.neighbours = nb_vec.into();
 
     Ok(())
 }
@@ -192,7 +195,7 @@ mod test {
                 Node {
                     id: (0, i).into(),
                     weight: 1.0,
-                    neighbours: vec![],
+                    neighbours: vec![].into(),
                 },
             );
 
@@ -201,7 +204,7 @@ mod test {
                 Node {
                     id: (1, i).into(),
                     weight: 1.0,
-                    neighbours: vec![],
+                    neighbours: vec![].into(),
                 },
             );
 
@@ -210,7 +213,7 @@ mod test {
                 Node {
                     id: (2, i).into(),
                     weight: 1.0,
-                    neighbours: vec![],
+                    neighbours: vec![].into(),
                 },
             );
         }
@@ -239,7 +242,7 @@ mod test {
 
         // assert_eq!(4, 2);
 
-        assert_eq!(result.unwrap().neighbours, expected_neighbours);
+        assert_eq!(result.unwrap().neighbours, expected_neighbours.into());
     }
 
     #[test]
@@ -252,7 +255,7 @@ mod test {
                 Node {
                     id: (0, i).into(),
                     weight: 1.0,
-                    neighbours: vec![],
+                    neighbours: vec![].into(),
                 },
             );
 
@@ -261,7 +264,7 @@ mod test {
                 Node {
                     id: (1, i).into(),
                     weight: 1.0,
-                    neighbours: vec![],
+                    neighbours: vec![].into(),
                 },
             );
 
@@ -270,7 +273,7 @@ mod test {
                 Node {
                     id: (2, i).into(),
                     weight: 1.0,
-                    neighbours: vec![],
+                    neighbours: vec![].into(),
                 },
             );
         }
@@ -299,6 +302,6 @@ mod test {
 
         // assert_eq!(4, 2);
 
-        assert_eq!(result.unwrap().neighbours, expected_neighbours);
+        assert_eq!(result.unwrap().neighbours, expected_neighbours.into());
     }
 }
