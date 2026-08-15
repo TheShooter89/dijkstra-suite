@@ -45,19 +45,49 @@ use std::{
     fmt::Debug,
     hash::Hash,
     ops::{Add, Deref, Div, Mul, Rem, Sub},
+    sync::Arc,
 };
 
 #[derive(Debug, Clone)]
 pub struct Node<I: NodeId, W: NodeWeight> {
-    pub id: I,
+    pub id: Arc<I>,
     pub weight: W,
-    pub neighbours: Vec<NodeConnection<I, W>>,
+    pub neighbours: Arc<[NodeConnection<I, W>]>,
+}
+
+impl<I: NodeId, W: NodeWeight> Node<I, W> {
+    pub fn new<Id>(id: Id, weight: W) -> Self
+    where
+        Id: Into<Arc<I>>,
+    {
+        Self {
+            id: id.into(),
+            weight,
+            neighbours: Arc::new([]),
+        }
+    }
+
+    pub fn with_neighbours<Id, NeighboursList>(
+        id: Id,
+        weight: W,
+        neighbours: NeighboursList,
+    ) -> Self
+    where
+        Id: Into<Arc<I>>,
+        NeighboursList: Into<Arc<[NodeConnection<I, W>]>>,
+    {
+        Self {
+            id: id.into(),
+            weight,
+            neighbours: neighbours.into(),
+        }
+    }
 }
 
 impl<I: NodeId, W: NodeWeight> Default for Node<I, W> {
     fn default() -> Self {
         Node {
-            id: I::default(),
+            id: Arc::new(I::default()),
             weight: W::default(),
             neighbours: vec![],
         }
@@ -236,11 +266,13 @@ mod test {
             ..Default::default()
         };
 
-        let node_b = Node {
-            id: (0, 0),
-            weight: 1,
-            neighbours: vec![],
-        };
+        // let node_b = Node {
+        //     id: (0, 0).into(),
+        //     weight: 1,
+        //     neighbours: vec![],
+        // };
+
+        let node_b = Node::new((0, 0), 1);
 
         let node_c: Node<(i32, i32), i32> = Node::default();
 
@@ -255,11 +287,7 @@ mod test {
             ..Default::default()
         };
 
-        let node_b = Node {
-            id: (0, 0),
-            weight: 1.0,
-            neighbours: vec![],
-        };
+        let node_b = Node::new((0, 0), 1.0);
 
         let node_c: Node<(i32, i32), f32> = Node::default();
 

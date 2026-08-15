@@ -158,15 +158,17 @@
     html_root_url = "https://docs.rs/nanoid"
 )]
 
-pub mod log;
 pub mod compute;
-pub mod csv;
 pub mod dijkstra;
 pub mod error;
 pub mod graph;
+pub mod log;
 pub mod node;
 pub mod path;
 pub mod strategy;
+
+#[cfg(feature = "csv")]
+pub mod csv;
 
 pub use dijkstra::*;
 

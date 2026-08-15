@@ -190,7 +190,7 @@ mod test {
             graph.insert(
                 (0, i),
                 Node {
-                    id: (0, i),
+                    id: (0, i).into(),
                     weight: 1.0,
                     neighbours: vec![],
                 },
@@ -199,7 +199,7 @@ mod test {
             graph.insert(
                 (1, i),
                 Node {
-                    id: (1, i),
+                    id: (1, i).into(),
                     weight: 1.0,
                     neighbours: vec![],
                 },
@@ -208,7 +208,7 @@ mod test {
             graph.insert(
                 (2, i),
                 Node {
-                    id: (2, i),
+                    id: (2, i).into(),
                     weight: 1.0,
                     neighbours: vec![],
                 },
@@ -250,7 +250,7 @@ mod test {
             graph.insert(
                 (0, i),
                 Node {
-                    id: (0, i),
+                    id: (0, i).into(),
                     weight: 1.0,
                     neighbours: vec![],
                 },
@@ -259,7 +259,7 @@ mod test {
             graph.insert(
                 (1, i),
                 Node {
-                    id: (1, i),
+                    id: (1, i).into(),
                     weight: 1.0,
                     neighbours: vec![],
                 },
@@ -268,7 +268,7 @@ mod test {
             graph.insert(
                 (2, i),
                 Node {
-                    id: (2, i),
+                    id: (2, i).into(),
                     weight: 1.0,
                     neighbours: vec![],
                 },

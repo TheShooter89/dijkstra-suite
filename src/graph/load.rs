@@ -1,8 +1,9 @@
+#[cfg(feature = "csv")]
+use crate::csv::{
+    self,
+    load::{LoadCSV, LoadCSVOptions},
+};
 use crate::{
-    csv::{
-        self,
-        load::{LoadCSV, LoadCSVOptions},
-    },
     error::DijkstraError,
     graph::Graph,
     strategy::{self, LoadDataStrategy},
@@ -23,6 +24,7 @@ pub trait GraphLoader {
     }
 }
 
+#[cfg(feature = "csv")]
 pub trait GraphLoaderShorthands {
     fn load_csv(
         source: String,
@@ -40,18 +42,21 @@ pub trait GraphLoaderShorthands {
 
 #[cfg(test)]
 mod test {
+    #[cfg(feature = "csv")]
+    use crate::csv::load::{LoadCSV, LoadCSVOptions};
+
+    #[cfg(feature = "csv")]
+    use crate::graph::load::{GraphLoader, GraphLoaderShorthands};
+
     use crate::{
-        csv::load::{LoadCSV, LoadCSVOptions},
         dijkstra_path,
         error::DijkstraError,
-        graph::{
-            Graph,
-            load::{GraphLoader, GraphLoaderShorthands},
-        },
+        graph::Graph,
         strategy::{LoadDataStrategy, LoadStrategy},
     };
 
     #[test]
+    #[cfg(feature = "csv")]
     fn test_graph_load_csv() {
         let file_path: String = "assets/example_2.csv".into();
 

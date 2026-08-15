@@ -79,8 +79,8 @@ impl ImplementationStrategy for DijkstraAlgorithm {
             .neighbours
             .clone();
 
-        for connection in start_node_neighbours {
-            queue.push(QueuedItem::from(connection));
+        for connection in start_node_neighbours.iter() {
+            queue.push(QueuedItem::from(connection.clone()));
         }
 
         log_info!(
@@ -124,7 +124,7 @@ impl ImplementationStrategy for DijkstraAlgorithm {
 
             let neighbours = graph.get(&item.to).unwrap().neighbours.clone();
 
-            for neighbour in neighbours {
+            for neighbour in neighbours.iter() {
                 // check if neighbour touches already visited nodes, if so
                 // we can skip it, because we already have the fastest path for
                 // that node
@@ -133,11 +133,11 @@ impl ImplementationStrategy for DijkstraAlgorithm {
                 }
 
                 // connection is eligible for priority queue
-                let mut new_connection = neighbour;
+                let mut new_connection = neighbour.clone();
                 let last_conn_weight = connection.item().weight.clone();
                 new_connection.weight = new_connection.weight + last_conn_weight;
 
-                queue.push(QueuedItem::from(new_connection));
+                queue.push(QueuedItem::from(new_connection.clone()));
             }
         }
 
@@ -164,7 +164,7 @@ mod test {
     fn test_dijkstra_v1_strategy() {
         let mut graph: Graph<&str, i32> = Graph::default();
         let node_a = Node {
-            id: "A",
+            id: "A".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -182,11 +182,12 @@ mod test {
                     to: "D",
                     weight: 9,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_b = Node {
-            id: "B",
+            id: "B".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -209,11 +210,12 @@ mod test {
                     to: "E",
                     weight: 7,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_c = Node {
-            id: "C",
+            id: "C".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -241,11 +243,12 @@ mod test {
                     to: "F",
                     weight: 8,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_d = Node {
-            id: "D",
+            id: "D".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -273,11 +276,12 @@ mod test {
                     to: "F",
                     weight: 2,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_e = Node {
-            id: "E",
+            id: "E".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -300,11 +304,12 @@ mod test {
                     to: "F",
                     weight: 5,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_f = Node {
-            id: "F",
+            id: "F".into(),
             weight: 0,
             neighbours: vec![
                 NodeConnection {
@@ -322,15 +327,16 @@ mod test {
                     to: "E",
                     weight: 5,
                 },
-            ],
+            ]
+            .into(),
         };
 
-        graph.insert(node_a.id, node_a);
-        graph.insert(node_b.id, node_b);
-        graph.insert(node_c.id, node_c);
-        graph.insert(node_d.id, node_d);
-        graph.insert(node_e.id, node_e);
-        graph.insert(node_f.id, node_f);
+        graph.insert(&node_a.id, node_a);
+        graph.insert(&node_b.id, node_b);
+        graph.insert(&node_c.id, node_c);
+        graph.insert(&node_d.id, node_d);
+        graph.insert(&node_e.id, node_e);
+        graph.insert(&node_f.id, node_f);
 
         let result = Strategy::execute::<DijkstraAlgorithm, &str, i32>(&graph, "A", "F");
 
@@ -347,7 +353,7 @@ mod test {
     fn test_dijkstra_v1_strategy_float() {
         let mut graph: Graph<&str, f32> = Graph::default();
         let node_a = Node {
-            id: "A",
+            id: "A".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -360,11 +366,12 @@ mod test {
                     to: "E",
                     weight: 1.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_b = Node {
-            id: "B",
+            id: "B".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -382,11 +389,12 @@ mod test {
                     to: "E",
                     weight: 8.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_c = Node {
-            id: "C",
+            id: "C".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -404,11 +412,12 @@ mod test {
                     to: "E",
                     weight: 2.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_d = Node {
-            id: "D",
+            id: "D".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -421,11 +430,12 @@ mod test {
                     to: "E",
                     weight: 7.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_e = Node {
-            id: "E",
+            id: "E".into(),
             weight: 0.0,
             neighbours: vec![
                 NodeConnection {
@@ -448,14 +458,15 @@ mod test {
                     to: "D",
                     weight: 7.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
-        graph.insert(node_a.id, node_a);
-        graph.insert(node_b.id, node_b);
-        graph.insert(node_c.id, node_c);
-        graph.insert(node_d.id, node_d);
-        graph.insert(node_e.id, node_e);
+        graph.insert(&node_a.id, node_a);
+        graph.insert(&node_b.id, node_b);
+        graph.insert(&node_c.id, node_c);
+        graph.insert(&node_d.id, node_d);
+        graph.insert(&node_e.id, node_e);
 
         let result = Strategy::execute::<DijkstraAlgorithm, &str, f32>(&graph, "B", "D");
 

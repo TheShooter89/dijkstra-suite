@@ -65,11 +65,11 @@ pub fn parse_row(
                 //
                 println!("node in graph: {:#?}", graph.get(&(current_row_id, line)));
                 graph.insert(
-                    (current_row_id, line),
+                    (current_row_id, line).into(),
                     Node {
-                        id: (current_row_id, line),
+                        id: (current_row_id, line).into(),
                         weight,
-                        neighbours: vec![],
+                        neighbours: vec![].into(),
                     },
                 );
 
