@@ -52,7 +52,7 @@ use std::{
 pub struct Node<I: NodeId, W: NodeWeight> {
     pub id: Arc<I>,
     pub weight: W,
-    pub neighbours: Vec<NodeConnection<I, W>>,
+    pub neighbours: Arc<[NodeConnection<I, W>]>,
 }
 
 impl<I: NodeId, W: NodeWeight> Node<I, W> {
@@ -63,18 +63,23 @@ impl<I: NodeId, W: NodeWeight> Node<I, W> {
         Self {
             id: id.into(),
             weight,
-            neighbours: vec![],
+            neighbours: Arc::new([]),
         }
     }
 
-    pub fn with_neighbours<Id>(id: Id, weight: W, neighbours: Vec<NodeConnection<I, W>>) -> Self
+    pub fn with_neighbours<Id, NeighboursList>(
+        id: Id,
+        weight: W,
+        neighbours: NeighboursList,
+    ) -> Self
     where
         Id: Into<Arc<I>>,
+        NeighboursList: Into<Arc<[NodeConnection<I, W>]>>,
     {
         Self {
             id: id.into(),
             weight,
-            neighbours,
+            neighbours: neighbours.into(),
         }
     }
 }

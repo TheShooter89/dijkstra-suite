@@ -183,7 +183,8 @@ mod test {
                     to: "E",
                     weight: 1.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_b = Node {
@@ -205,7 +206,8 @@ mod test {
                     to: "E",
                     weight: 8.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_c = Node {
@@ -227,7 +229,8 @@ mod test {
                     to: "E",
                     weight: 2.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_d = Node {
@@ -244,7 +247,8 @@ mod test {
                     to: "E",
                     weight: 7.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_e = Node {
@@ -271,7 +275,8 @@ mod test {
                     to: "D",
                     weight: 7.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         graph.insert(&node_a.id, node_a);

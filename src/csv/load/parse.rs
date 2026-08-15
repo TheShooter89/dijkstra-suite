@@ -69,7 +69,7 @@ pub fn parse_row(
                     Node {
                         id: (current_row_id, line).into(),
                         weight,
-                        neighbours: vec![],
+                        neighbours: vec![].into(),
                     },
                 );
 

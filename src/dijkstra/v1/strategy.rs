@@ -79,8 +79,8 @@ impl ImplementationStrategy for DijkstraAlgorithm {
             .neighbours
             .clone();
 
-        for connection in start_node_neighbours {
-            queue.push(QueuedItem::from(connection));
+        for connection in start_node_neighbours.iter() {
+            queue.push(QueuedItem::from(connection.clone()));
         }
 
         log_info!(
@@ -124,7 +124,7 @@ impl ImplementationStrategy for DijkstraAlgorithm {
 
             let neighbours = graph.get(&item.to).unwrap().neighbours.clone();
 
-            for neighbour in neighbours {
+            for neighbour in neighbours.iter() {
                 // check if neighbour touches already visited nodes, if so
                 // we can skip it, because we already have the fastest path for
                 // that node
@@ -133,11 +133,11 @@ impl ImplementationStrategy for DijkstraAlgorithm {
                 }
 
                 // connection is eligible for priority queue
-                let mut new_connection = neighbour;
+                let mut new_connection = neighbour.clone();
                 let last_conn_weight = connection.item().weight.clone();
                 new_connection.weight = new_connection.weight + last_conn_weight;
 
-                queue.push(QueuedItem::from(new_connection));
+                queue.push(QueuedItem::from(new_connection.clone()));
             }
         }
 
@@ -182,7 +182,8 @@ mod test {
                     to: "D",
                     weight: 9,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_b = Node {
@@ -209,7 +210,8 @@ mod test {
                     to: "E",
                     weight: 7,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_c = Node {
@@ -241,7 +243,8 @@ mod test {
                     to: "F",
                     weight: 8,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_d = Node {
@@ -273,7 +276,8 @@ mod test {
                     to: "F",
                     weight: 2,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_e = Node {
@@ -300,7 +304,8 @@ mod test {
                     to: "F",
                     weight: 5,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_f = Node {
@@ -322,7 +327,8 @@ mod test {
                     to: "E",
                     weight: 5,
                 },
-            ],
+            ]
+            .into(),
         };
 
         graph.insert(&node_a.id, node_a);
@@ -360,7 +366,8 @@ mod test {
                     to: "E",
                     weight: 1.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_b = Node {
@@ -382,7 +389,8 @@ mod test {
                     to: "E",
                     weight: 8.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_c = Node {
@@ -404,7 +412,8 @@ mod test {
                     to: "E",
                     weight: 2.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_d = Node {
@@ -421,7 +430,8 @@ mod test {
                     to: "E",
                     weight: 7.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         let node_e = Node {
@@ -448,7 +458,8 @@ mod test {
                     to: "D",
                     weight: 7.0,
                 },
-            ],
+            ]
+            .into(),
         };
 
         graph.insert(&node_a.id, node_a);
