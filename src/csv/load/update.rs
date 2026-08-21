@@ -194,7 +194,7 @@ mod test {
                 (0, i),
                 Node {
                     id: (0, i).into(),
-                    weight: 1.0,
+                    weight: 1.0.into(),
                     neighbours: vec![].into(),
                 },
             );
@@ -203,7 +203,7 @@ mod test {
                 (1, i),
                 Node {
                     id: (1, i).into(),
-                    weight: 1.0,
+                    weight: 1.0.into(),
                     neighbours: vec![].into(),
                 },
             );
@@ -212,7 +212,7 @@ mod test {
                 (2, i),
                 Node {
                     id: (2, i).into(),
-                    weight: 1.0,
+                    weight: 1.0.into(),
                     neighbours: vec![].into(),
                 },
             );
@@ -254,7 +254,7 @@ mod test {
                 (0, i),
                 Node {
                     id: (0, i).into(),
-                    weight: 1.0,
+                    weight: 1.0.into(),
                     neighbours: vec![].into(),
                 },
             );
@@ -263,7 +263,7 @@ mod test {
                 (1, i),
                 Node {
                     id: (1, i).into(),
-                    weight: 1.0,
+                    weight: 1.0.into(),
                     neighbours: vec![].into(),
                 },
             );
@@ -272,7 +272,7 @@ mod test {
                 (2, i),
                 Node {
                     id: (2, i).into(),
-                    weight: 1.0,
+                    weight: 1.0.into(),
                     neighbours: vec![].into(),
                 },
             );

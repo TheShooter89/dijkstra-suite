@@ -26,24 +26,10 @@ fn main() {
 
     let _shortest_path = dijkstra_path(&graph, start, end);
 
-    let file_path: String = "assets/example_2.csv".into();
+    let file_path: String = "assets/example.csv".into();
+    // let file_path: String = "assets/example_2.csv".into();
     println!("file_path: {:#?}", file_path);
 
     #[cfg(feature = "csv")]
     csv_example(&file_path, (0, 1), (3, 3));
-    // let (graph, (columns, rows)) = LoadStrategy::execute::<LoadCSV>(file_path.clone()).unwrap();
-    // #[cfg(feature = "csv")]
-    // println!("GRAPH LOADED");
-    //
-    // // let opts = LoadCSVOptions { has_header: true };
-    // // LoadStrategy::execute_with_opts::<LoadCSV>(file_path, opts);
-    // #[cfg(feature = "csv")]
-    // let path = dijkstra_path(&graph, (0, 1), (3, 3));
-    // // let path = dijkstra_path(&graph, (0, 2), (15, 7));
-    // #[cfg(feature = "csv")]
-    // println!("FASTEST PATH: {:#?}", path);
-    // #[cfg(feature = "csv")]
-    // println!("columns: {:#?}", columns);
-    // #[cfg(feature = "csv")]
-    // println!("rows: {:#?}", rows);
 }

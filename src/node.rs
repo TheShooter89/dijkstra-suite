@@ -41,6 +41,7 @@ use std::{
     fmt::Debug,
     hash::Hash,
     ops::{Add, Div, Mul, Rem, Sub},
+    sync::Arc,
 };
 
 mod connection;
@@ -81,6 +82,9 @@ impl<T> NodeWeight for T where
 {
 }
 
+pub type Id<I> = Arc<I>;
+pub type Weight<W> = Arc<W>;
+
 #[cfg(test)]
 mod test {
     use super::*;
@@ -88,7 +92,7 @@ mod test {
     #[test]
     fn test_node() {
         let node_a = Node {
-            weight: 1,
+            weight: 1.into(),
             ..Default::default()
         };
 
@@ -103,13 +107,13 @@ mod test {
         let node_c: Node<(i32, i32), i32> = Node::default();
 
         assert_eq!(node_a, node_b);
-        assert_eq!(node_c.weight, 0)
+        assert_eq!(node_c.weight, 0.into())
     }
 
     #[test]
     fn test_node_float() {
         let node_a: Node<(i32, i32), f64> = Node {
-            weight: 1.0,
+            weight: 1.0.into(),
             ..Default::default()
         };
 
@@ -118,6 +122,6 @@ mod test {
         let node_c: Node<(i32, i32), f32> = Node::default();
 
         assert_eq!(node_a, node_b);
-        assert_eq!(node_c.weight, 0.0)
+        assert_eq!(node_c.weight, 0.0.into())
     }
 }

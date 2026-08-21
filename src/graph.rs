@@ -171,7 +171,7 @@ mod test {
         let mut graph: Graph<&str, f32> = Graph::default();
         let node_a = Node {
             id: "A".into(),
-            weight: 0.0,
+            weight: 0.0.into(),
             neighbours: vec![
                 NodeConnection {
                     from: "A",
@@ -189,7 +189,7 @@ mod test {
 
         let node_b = Node {
             id: "B".into(),
-            weight: 0.0,
+            weight: 0.0.into(),
             neighbours: vec![
                 NodeConnection {
                     from: "B",
@@ -212,7 +212,7 @@ mod test {
 
         let node_c = Node {
             id: "C".into(),
-            weight: 0.0,
+            weight: 0.0.into(),
             neighbours: vec![
                 NodeConnection {
                     from: "C",
@@ -235,7 +235,7 @@ mod test {
 
         let node_d = Node {
             id: "D".into(),
-            weight: 0.0,
+            weight: 0.0.into(),
             neighbours: vec![
                 NodeConnection {
                     from: "D",
@@ -253,7 +253,7 @@ mod test {
 
         let node_e = Node {
             id: "E".into(),
-            weight: 0.0,
+            weight: 0.0.into(),
             neighbours: vec![
                 NodeConnection {
                     from: "E",

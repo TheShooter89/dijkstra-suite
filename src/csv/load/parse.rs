@@ -68,7 +68,7 @@ pub fn parse_row(
                     (current_row_id, line).into(),
                     Node {
                         id: (current_row_id, line).into(),
-                        weight,
+                        weight: weight.into(),
                         neighbours: vec![].into(),
                     },
                 );
